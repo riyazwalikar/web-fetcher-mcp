@@ -9,6 +9,12 @@ MCP server for fetching web content by URL. Exposes a `fetch_url` tool over stdi
 - **Tool:** `fetch_url` — fetches HTTP/HTTPS URLs, returns content or saves to disk
 - **MCP Clients:** Claude Desktop, Cursor, VS Code
 
+## Motivation
+
+Many sites — for example [`medium.com`](https://medium.com/robots.txt) — use `robots.txt` to block AI agents and crawlers. When using tools like Claude Desktop, the default user agent gets blocked, preventing you from reading perfectly public content like technical blog posts or documentation.
+
+This MCP server lets you fetch pages with a configurable User-Agent, so you can read any publicly accessible web content through your MCP client without hitting anti-bot restrictions.
+
 ## Requirements
 
 - Python 3.10 or later
@@ -19,7 +25,7 @@ MCP server for fetching web content by URL. Exposes a `fetch_url` tool over stdi
 ### Using uv (recommended)
 
 ```bash
-git clone <repo-url> web-fetcher-mcp
+git clone https://github.com/riyazwalikar/web-fetcher-mcp.git web-fetcher-mcp
 cd web-fetcher-mcp
 uv sync
 ```
@@ -27,7 +33,7 @@ uv sync
 ### Using pip + venv
 
 ```bash
-git clone <repo-url> web-fetcher-mcp
+git clone https://github.com/riyazwalikar/web-fetcher-mcp.git web-fetcher-mcp
 cd web-fetcher-mcp
 python -m venv .venv
 source .venv/bin/activate
