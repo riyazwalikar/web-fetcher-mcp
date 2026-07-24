@@ -32,6 +32,8 @@ uv sync
 
 ### Using pip + venv
 
+**macOS / Linux:**
+
 ```bash
 git clone https://github.com/riyazwalikar/web-fetcher-mcp.git web-fetcher-mcp
 cd web-fetcher-mcp
@@ -39,6 +41,23 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -e .
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/riyazwalikar/web-fetcher-mcp.git web-fetcher-mcp
+cd web-fetcher-mcp
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -e .
+```
+
+> **Note:** On Windows, the venv directory is named `venv` (no leading dot) to avoid issues with hidden folders. Use `.\venv\Scripts\Activate.ps1` in PowerShell to activate it. For Command Prompt, use `venv\Scripts\activate.bat`.
+>
+> If you get a script execution error in PowerShell, run this first:
+> ```powershell
+> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+> ```
 
 ## Configuration
 
@@ -170,7 +189,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json`:
 {
   "mcpServers": {
     "web-fetcher": {
-      "command": "C:\\absolute\\path\\to\\web-fetcher-mcp\\.venv\\Scripts\\python.exe",
+      "command": "C:\\absolute\\path\\to\\web-fetcher-mcp\\venv\\Scripts\\python.exe",
       "args": ["-m", "web_fetcher_mcp.server"],
       "env": {
         "USER_AGENT": "Mozilla/5.0 (Macintosh; Intel Mac OS X 15.7; rv:151.0) Gecko/20100101 Firefox/151.0"
@@ -257,8 +276,15 @@ uv run pytest tests/
 
 Or with pip:
 
+**macOS / Linux:**
 ```bash
 source .venv/bin/activate
+pytest tests/
+```
+
+**Windows (PowerShell):**
+```powershell
+.\venv\Scripts\Activate.ps1
 pytest tests/
 ```
 
